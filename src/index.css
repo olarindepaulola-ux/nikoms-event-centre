@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Enriched Brand Palette: Royal Burgundy, Lustrous Champagne Gold, Warm Ivory */
+  --color-burgundy: #5A0F22;
+  --color-burgundy-deep: #2B060F;
+  --color-burgundy-soft: #75172F;
+  --color-burgundy-muted: #8C253E;
+
+  --color-champagne: #D4AF62;
+  --color-champagne-light: #EAD39B;
+  --color-champagne-dark: #A67F33;
+  --color-champagne-tint: #F6EFE2;
+
+  --color-ivory: #FCF9F4;
+  --color-ivory-warm: #F2E8D8;
+  --color-ivory-border: #E2D4BC;
+
+  --color-ink: #1F1718;
+  --color-ink-muted: #554648;
+  --color-ink-subtle: #78676A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    scroll-padding-top: 4.5rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle luxury sheen for primary gold/burgundy CTA buttons */
+.btn-luxe {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-luxe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 225, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-luxe:hover::after {
+  transform: translateX(120%);
+}
+
+/* Refined gold diamond divider */
+.gold-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.gold-rule::before {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4AF62);
+}
+
+.gold-rule::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background-color: #D4AF62;
+}
+
+/* Smooth editorial reveal animation (compositor-only) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle champagne underline hover animation for text links */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #D4AF62;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Slide-in mobile/hamburger drawer animations */
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer-enter {
+  animation: drawerSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.backdrop-enter {
+  animation: backdropFadeIn 0.25s ease-out forwards;
+}
+
+/* Hero subtle entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-enter-delay-1 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-enter-delay-3 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-photo-settle {
+  animation: slowZoom 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Rich burgundy textured background surface */
+.bg-royal-burgundy {
+  background-color: #360813;
+  background-image: radial-gradient(
+      ellipse 80% 60% at 15% 10%,
+      rgba(130, 26, 52, 0.55) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 70% 55% at 88% 92%,
+      rgba(212, 175, 98, 0.14) 0%,
+      transparent 60%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .hero-enter-delay-3,
+  .hero-photo-settle,
+  .drawer-enter,
+  .backdrop-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Nikoms Event Centre",
+  "description": "Where Celebrations Come Alive. A premier 1,000-guest event venue on Taylor Drive, Yaba, Lagos, Nigeria for weddings, corporate gatherings, galas, concerts, and milestone celebrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
